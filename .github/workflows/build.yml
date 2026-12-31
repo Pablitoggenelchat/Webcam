@@ -1,6 +1,4 @@
-:
-          name: plugin
-          path: vercamara-plugin/build/libs/*.jarname: build
+name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
