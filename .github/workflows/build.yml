@@ -1,4 +1,6 @@
-name: build
+:
+          name: plugin
+          path: vercamara-plugin/build/libs/*.jarname: build
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -12,10 +14,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14'
-      - run: unzip vercamara-fabric-1.21.8.zip
+      - run: unzip vercamara-plugin.zip
       - run: gradle build
-        working-directory: vercamara
+        working-directory: vercamara-plugin
       - uses: actions/upload-artifact@v4
         with:
-          name: mod
-          path: vercamara/build/libs/*.jar
+          name: plugin
+          path: vercamara-plugin/build/libs/*.jar
